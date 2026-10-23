@@ -34,8 +34,7 @@ function tauro_scripts()
     wp_enqueue_script('waypoints', get_template_directory_uri() . '/js/jquery.waypoints.min.js');
     wp_enqueue_script('html5shiv', 'https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js');
     wp_enqueue_script('respond', 'https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js');
-    wp_script_add_data('html5shiv', 'conditional', 'lt IE 9');
-    wp_script_add_data('respond', 'conditional', 'lt IE 9');
+
 }
 
 add_action('wp_enqueue_scripts', 'tauro_scripts');

@@ -305,7 +305,7 @@ img { max-width: 100%; display: block; }
 
 /* ===== PARTNERS ===== */
 .partners-section {
-    padding: 60px 0;
+    padding: 30px 0;
 }
 
 .partners-section .title {
@@ -336,7 +336,7 @@ img { max-width: 100%; display: block; }
 
 /* ===== CERTAINTY ===== */
 .certainty-section {
-    padding: 100px 0;
+    padding: 30px 0;
     text-align: center;
 }
 
@@ -622,6 +622,7 @@ img { max-width: 100%; display: block; }
     justify-content: space-between;
     gap: 8px;
     margin-bottom: 12px;
+    height: 42px;
 }
 
 .blog-title-text {
@@ -2529,7 +2530,7 @@ img { max-width: 100%; display: block; }
 .tt-info-block a:hover { color: #fff; text-decoration: underline; }
 
 /* ---------- Distributors ---------- */
-.tt-distributors { padding: 90px 0; text-align: center; }
+.tt-distributors { padding: 30px 0; text-align: center; }
 .tt-distributors h2 { font-size: 32px; font-weight: 700; }
 .tt-distributors .sub { color: var(--tt-muted); font-size: 17px; margin: 12px 0 50px; }
 .tt-distributors img { max-height: 44px; width: auto; opacity: .95; }
@@ -3357,6 +3358,7 @@ img { max-width: 100%; display: block; }
     justify-content: space-between;
     gap: 0.75rem;
     line-height: 1.4;
+    height: 47px;
 }
 .page-blog .blog-card-title a {
     color: inherit;
@@ -3935,6 +3937,10 @@ img { max-width: 100%; display: block; }
     color: var(--text-primary);
     font-size: 1.05rem;
     line-height: 1.6;
+}
+.content_section_border{
+    border-left: 2px solid var(--accent-blue);
+    padding-left: 10px;
 }
 .page-blog-item .blockquote-custom p {
     margin-bottom: 0.75rem;
@@ -4528,6 +4534,7 @@ img { max-width: 100%; display: block; }
     justify-content: space-between;
     align-items: flex-start;
     gap: 0.5rem;
+    height: 45px;
 }
 .page-news .grid-title i {
     color: var(--text-muted);
