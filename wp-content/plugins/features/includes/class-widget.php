@@ -14,33 +14,14 @@ class Features_Widget extends WP_Widget
             array('description' => __('Displays one of your Features Widgets.', 'tauro')) // Args
         );
 
-        add_filter('excerpt_more', array($this, 'feature_excerpt_more'));
     }
 
-
-    function feature_excerpt_more($more)
+    function feature_get_excerpt($post)
     {
-        return ' ...';
+
+        return get_the_excerpt($post);
+
     }
-
-
-    function feature_get_excerpt($post, $type = 'default')
-    {
-        $length = $type === 'short' ? 8 : 17;
-
-        $filter = function () use ($length) {
-            return $length;
-        };
-
-        add_filter('excerpt_length', $filter);
-
-        $excerpt = get_the_excerpt($post);
-
-        remove_filter('excerpt_length', $filter);
-
-        return $excerpt;
-    }
-
     public function widget($args, $instance)
     {
         $id = ($instance['feature-widget-id']) ? $instance['feature-widget-id'] : 0;
@@ -73,6 +54,7 @@ class Features_Widget extends WP_Widget
                     'blog' => 3,
                     'news' => 3,
                     'related_products' => 4,
+                    'slider' => 8,
             ];
 
             if ($checkfield_category) {
@@ -116,6 +98,7 @@ class Features_Widget extends WP_Widget
                             'post_status'    => 'publish',
                             'category'       => $checkfield_category[0],
                             'posts_per_page' => $posts_count,
+                            'post__not_in'   => [get_the_ID()],
                             'meta_query'     => [
                                     [
                                             'key'     => 'always_show_in_list',
@@ -149,7 +132,7 @@ class Features_Widget extends WP_Widget
                                 'post_status'    => 'publish',
                                 'category'       => $checkfield_category[0],
                                 'posts_per_page' => $remaining,
-                                'post__not_in'   => $always_ids,
+                                'post__not_in'   => array_merge([get_the_ID()], $always_ids),
                                 'meta_query'     => [
                                         'relation' => 'OR',
                                         [
@@ -175,8 +158,8 @@ class Features_Widget extends WP_Widget
 
                         // 3. Always first, random after
                         $pages = array_merge(
-                                $always_pages,
-                                $random_pages
+                                $random_pages,
+                                $always_pages
                         );
                     }
                 }
@@ -196,10 +179,10 @@ class Features_Widget extends WP_Widget
                 $description = $post->post_content ?? '';
                 $title = (isset($instance['title'])) ? $instance['title'] : $post->post_title;
                 $title = apply_filters('widget_title', $title);
-                echo $args['before_title'] . ' <div class="d-flex justify-content-between align-items-end mb-4">
+                echo $args['before_title'] . ' <div class="d-flex justify-content-between align-items-start mb-5">
                 <div>
-                    <h2 class="fw-bold mb-2" style="font-size:32px;">' . $title . '</h2>
-                    <p class="text-muted mb-0" style="font-size:15px;">'.$description.'</p>
+                    <h2 class=" mb-2">' . $title . '</h2>
+                    <p class="text-muted mb-0">'.$description.'</p>
                 </div>';
                 if($view_all_button && $checkfield_category){
                     $category_url = get_category_link($checkfield_category[0]);
@@ -214,9 +197,13 @@ class Features_Widget extends WP_Widget
                 if ($features_type == 'static') {
                     echo '<div class="row g-3">';
                             foreach ($pages as $page) :
+
                                 if (has_post_thumbnail($page)) {
-                                $post_thumbnail_id = get_post_thumbnail_id($page);
-                                $post_thumbnail_url = wp_get_attachment_url($post_thumbnail_id);
+                                    $post_thumbnail_id = get_post_thumbnail_id($page);
+                                    $post_thumbnail_url = wp_get_attachment_url($post_thumbnail_id);
+                                }else{
+                                    $post_thumbnail_url = get_template_directory_uri() . '/images/no-image.png';
+                                }
                                 ?>
                                 <div class="col-md-6 col-lg-4" >
                                     <a href="<?= get_permalink($page->ID); ?>" class="market-card">
@@ -236,7 +223,7 @@ class Features_Widget extends WP_Widget
 
                                     </a>
                                 </div>
-                                <?php  }
+                                <?php
                              endforeach;
                     echo '</div>';
                 }
@@ -245,40 +232,45 @@ class Features_Widget extends WP_Widget
                     echo '<div class="row g-4">';
                     foreach ($pages as $page) : ?>
                         <?php
-
                         if (has_post_thumbnail($page)) {
                             $post_thumbnail_id = get_post_thumbnail_id($page);
                             $post_thumbnail_url = wp_get_attachment_url($post_thumbnail_id);
-                            ?>
-                            <div class="col-md-6 col-lg-4" >
+                        }else{
+                            $post_thumbnail_url = get_template_directory_uri() . '/images/no-image.png';
+                        }
+                        ?>
+                            <div class="col-md-6 col-lg-4 blog-item" >
                                 <a href="<?= get_permalink($page->ID); ?>" class="blog-card">
                                     <div class="blog-img-wrapper d-flex align-items-center justify-content-center">
                                         <img src="<?= $post_thumbnail_url; ?>" alt="<?= apply_filters('the_title', $page->post_title, $page->ID); ?>" class="blog-img">
                                     </div>
+                                </a>
                                     <div class="card-body-custom">
-                                        <div class="blog-date"><?= get_the_date('j M Y'); ?></div>
+                                        <div class="blog-date"><?= get_the_date('j M Y', $page->ID); ?></div>
+                                        <a href="<?= get_permalink($page->ID); ?>">
                                         <div class="blog-title-row">
+
                                             <span class="blog-title-text"><?= apply_filters('the_title', $page->post_title, $page->ID); ?></span>
                                                 <i class="bi bi-arrow-up-right flex-shrink-0 mt-1" style="color:var(--text-muted); font-size:16px;"></i>
 
                                         </div>
-
+                                        </a>
                                         <div class="d-flex flex-wrap gap-2">
                                         <?php
                                         $tags = get_the_tags($page->ID);
                                         if ($tags) :
                                             $tags = array_slice($tags, 0, 3);
                                             foreach ($tags as $tag) : ?>
-                                                <span class="blog-tag"><?= esc_html($tag->name); ?></span>
+                                                <span class="blog-tag"><a href="<?= esc_url(get_tag_link($tag->term_id)); ?>" class="article-tag"><?= esc_html($tag->name); ?></a></span>
                                             <?php endforeach;
                                         endif;
                                         ?>
                                         </div>
                                     </div>
 
-                                </a>
+
                             </div>
-                        <?php } ?>
+
                     <?php endforeach;
                      echo '</div>';
                 }elseif ($features_type == 'news') {
@@ -286,24 +278,29 @@ class Features_Widget extends WP_Widget
                     echo '<div class="row g-4">';
                     foreach ($pages as $page) : ?>
                         <?php
-
                         if (has_post_thumbnail($page)) {
                             $post_thumbnail_id = get_post_thumbnail_id($page);
                             $post_thumbnail_url = wp_get_attachment_url($post_thumbnail_id);
-                            ?>
+                        }else{
+                            $post_thumbnail_url = get_template_directory_uri() . '/images/no-image.png';
+                        }
+
+                        $feature_description = get_post_meta($page->ID, 'feature_short_description', true);
+                        $feature_description = !empty($feature_description) ? $feature_description : wp_strip_all_tags($this->feature_get_excerpt($page));
+                        ?>
                             <div class="col-md-6 col-lg-4" >
                                 <a href="<?= get_permalink($page->ID); ?>" class="blog-card">
                                     <div class="blog-img-wrapper d-flex align-items-center justify-content-center">
                                         <img src="<?= $post_thumbnail_url; ?>" alt="<?= apply_filters('the_title', $page->post_title, $page->ID); ?>" class="blog-img">
                                     </div>
                                     <div class="card-body-custom">
-                                        <div class="blog-date"><?= get_the_date('j M Y'); ?></div>
+                                        <div class="blog-date"><?= get_the_date('j M Y',$page->ID); ?></div>
                                         <div class="blog-title-row">
                                             <span class="blog-title-text"><?= apply_filters('the_title', $page->post_title, $page->ID); ?></span>
                                             <i class="bi bi-arrow-up-right flex-shrink-0 mt-1" style="color:var(--text-muted); font-size:16px;"></i>
 
                                         </div>
-                                        <p class="blog-desc"> <?= wp_strip_all_tags(get_the_excerpt($post)); ?></p>
+                                        <div class="blog-desc"> <?=  wp_kses_post($feature_description); ?></div>
                                         <div class="d-flex flex-wrap gap-2">
                                             <?php
                                             $tags = get_the_tags($page->ID);
@@ -319,7 +316,7 @@ class Features_Widget extends WP_Widget
 
                                 </a>
                             </div>
-                        <?php } ?>
+
                     <?php endforeach;
                     echo '</div>';
                 }
@@ -327,34 +324,42 @@ class Features_Widget extends WP_Widget
                     echo '<div class="scrollbar-hide">';
                     foreach ($pages as $page) : ?>
                         <?php
-
                         if (has_post_thumbnail($page)) {
                             $post_thumbnail_id = get_post_thumbnail_id($page);
                             $post_thumbnail_url = wp_get_attachment_url($post_thumbnail_id);
-                            ?>
-                        <div class="flex-shrink-0" >
+                        }else{
+                            $post_thumbnail_url = get_template_directory_uri() . '/images/no-image.png';
+                        }
+                        $feature_description = get_post_meta($page->ID, 'feature_short_description', true);
+                        $feature_description = !empty($feature_description) ? $feature_description : wp_strip_all_tags($this->feature_get_excerpt($page));
+
+                        ?>
+                        <div class="flex-shrink-0 slider-slide-item" >
                             <a href="<?= get_permalink($page->ID); ?>" class="product-card">
                                 <div class="product-img-wrapper">
                                     <img src="<?php echo $post_thumbnail_url; ?>" alt="<?php echo apply_filters('the_title', $page->post_title, $page->ID); ?>" class="slider-img">
                                 </div>
+                            </a>
                                 <div class="card-body-custom">
-                                    <h5 class="card-title-custom"><?php echo apply_filters('the_title', $page->post_title, $page->ID); ?></h5>
-                                    <p class="card-specs"><?= wp_strip_all_tags($this->feature_get_excerpt($page,'short')); ?></p>
+                                    <a href="<?= get_permalink($page->ID); ?>">
+                                        <h5 class="card-title-custom"><?php echo apply_filters('the_title', $page->post_title, $page->ID); ?></h5>
+                                    </a>
+                                    <div class="card-specs slider-excerpt"><?=  wp_kses_post($feature_description); ?></div>
                                     <?php
                                     if ($show_feature_read_more) {
-                                        $more = sprintf(' <span class="card-link-custom">%1$s <i class="bi bi-arrow-up-right"></i></span>',
+                                        $more = sprintf(' <a href="'. get_permalink($page->ID).'"><span class="card-link-custom">%1$s <i class="bi bi-arrow-up-right"></i></span> </a>',
                                                 __('View details', 'tauro')
                                         );
                                         echo $more;
                                     } ?>
                                 </div>
 
-                            </a>
+
                         </div>
-                        <?php } ?>
+
                     <?php endforeach;
                     echo '</div>
-                            <div class="d-flex gap-3 mt-4">
+                            <div class="d-flex gap-3 mt-2">
                                 <button class="btn btn-outline-light-custom rounded-circle d-flex align-items-center justify-content-center slider-prev" style="width:40px; height:40px; padding:0;"><i class="bi bi-chevron-left"></i></button>
                                 <button class="btn btn-outline-light-custom rounded-circle d-flex align-items-center justify-content-center slider-next" style="width:40px; height:40px; padding:0;"><i class="bi bi-chevron-right"></i></button>
                             </div>';
@@ -362,13 +367,15 @@ class Features_Widget extends WP_Widget
                     echo '<div class="row g-4 flex-nowrap overflow-auto pb-2">';
                     foreach ($pages as $page) : ?>
                         <?php
-
                         if (has_post_thumbnail($page)) {
                             $post_thumbnail_id = get_post_thumbnail_id($page);
                             $post_thumbnail_url = wp_get_attachment_url($post_thumbnail_id);
-                            ?>
+                        }else{
+                            $post_thumbnail_url = get_template_directory_uri() . '/images/no-image.png';
+                        }
+                        ?>
 
-                            <div class="col-9 col-md-5 col-lg-3">
+                            <div class="col-12 col-md-6 col-lg-3">
                                 <a href="<?= get_permalink($page->ID); ?>" class="related-card">
                                     <div class="related-title"><?= apply_filters('the_title', $page->post_title, $page->ID); ?></div>
                                     <div class="related-img-wrap">
@@ -384,7 +391,7 @@ class Features_Widget extends WP_Widget
 
                                 </a>
                             </div>
-                        <?php } ?>
+
                     <?php endforeach;
                 }
                 elseif ($features_type == 'service') {
@@ -401,13 +408,16 @@ class Features_Widget extends WP_Widget
                                 "
                             ';
                        }
+                        $feature_description = get_post_meta($page->ID, 'feature_short_description', true);
+                        $feature_description = !empty($feature_description) ? $feature_description : wp_strip_all_tags($this->feature_get_excerpt($page));
+
                         ?>
                             <div class="col-lg-6" >
                                     <div class="service-item-home">
                                         <div class="service-icon-home" <?=$featuredImage;?>></div>
                                         <div>
                                             <h4 class="fw-semibold mb-1" style="font-size:15px;"><a href="<?= get_permalink($page->ID); ?>"><?= apply_filters('the_title', $page->post_title, $page->ID); ?></a></h4>
-                                            <p class="text-muted mb-0" style="font-size:13px; line-height:1.6;"><?= wp_strip_all_tags($this->feature_get_excerpt($page)); ?></p>
+                                            <div class="text-muted mb-0 service-excerpt"><?=  wp_kses_post($feature_description); ?></div>
                                         </div>
                                     </div>
                             </div>

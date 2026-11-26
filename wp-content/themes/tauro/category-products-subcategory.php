@@ -1,19 +1,19 @@
-<main class="site-main py-5">
+<main class="site-main page-products-subcategory">
     <section class="hero-section u-mt-header-offset">
         <div class="container">
             <div class="row g-4">
-                <div class="col-lg-8">
+                <div class="col-lg-8 order-2 order-lg-1">
                     <h1 class="hero-title"><?php single_cat_title(); ?></h1>
 
                     <div class="hero-desc">
                         <?= category_description(); ?>
                     </div>
                 </div>
-                <div class="col-lg-4">
+                <div class="col-lg-4  order-1 order-lg-2">
                     <div class="search-box">
                         <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <circle cx="7" cy="7" r="4.5" stroke="#8a8a90" stroke-width="1.5"/>
-                            <path d="M10.5 10.5L14 14" stroke="#8a8a90" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="7" cy="7" r="4.5" stroke="#fff" stroke-width="1.5"/>
+                            <path d="M10.5 10.5L14 14" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
                         </svg>
                         <form role="search" class="search-form" method="get" action="<?= esc_url(home_url('/')); ?>">
                             <input
@@ -21,7 +21,7 @@
                                     class="search-input"
                                     name="s"
                                     value="<?= esc_attr(get_search_query()); ?>"
-                                    placeholder="Search..."
+                                    placeholder="Search"
                             >
                             <input type="hidden" name="search_in_category" value="products">
                         </form>
@@ -33,7 +33,7 @@
     </section>
     <section class="products-section py-5">
         <div class="container">
-            <div class="row g-4">
+            <div class="row g-5">
                 <?php
 
                 $current_category = get_queried_object();
@@ -59,7 +59,7 @@
 
                     ?>
 
-                    <div class="col-md-6 col-lg-4">
+                    <div class="col-md-6 col-lg-4 products_box">
 
                         <a
                                 href="<?php echo esc_url(get_category_link($subcategory->term_id)); ?>"
@@ -69,14 +69,28 @@
                             <div class="product-title">
                                 <?php echo esc_html($subcategory->name); ?>
                             </div>
-                            <?php  if ( !empty($category_image['url'])) { ?>
-                                    <div class="product-img-wrapper">
-                                        <img class="product-img"
-                                             title="<?php echo esc_html($subcategory->name); ?>"
-                                             alt="<?php echo esc_html($subcategory->name); ?>"
-                                             src="<?php echo $category_image['url']; ?>">
-                                    </div>
-                            <?php } ?>
+                            <?php
+                            $image_url = $category_image['url'] ?? '';
+
+                            $upload_dir = wp_upload_dir();
+
+                            $image_path = str_replace(
+                                    $upload_dir['baseurl'],
+                                    $upload_dir['basedir'],
+                                    $image_url
+                            );
+
+                            if (!$image_url || !is_file($image_path)) {
+                                $image_url = get_template_directory_uri() . '/images/no-image.png';
+                            }
+                                ?>
+                                <div class="product-img-wrapper">
+                                    <img class="product-img"
+                                         title="<?php echo esc_attr($subcategory->name); ?>"
+                                         alt="<?php echo esc_attr($subcategory->name); ?>"
+                                         src="<?php echo esc_url($image_url); ?>">
+                                </div>
+
                             <span class="btn-view">
                 View Products
                 <i class="bi bi-arrow-up-right"></i>

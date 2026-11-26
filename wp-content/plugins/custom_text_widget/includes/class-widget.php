@@ -30,10 +30,17 @@ class Custom_Text_Widget extends WP_Widget
 
         $section_class = ' ';
         $background = ' ';
-        $title_class = 'title ';
+        $title_class = 'title mb-2';
 
         if (isset($background_image['url']) && isset($show_background) && $show_background) {
-            $background = 'style="background-size: cover;background-image: url(' . $background_image['url'] . ')"';
+            $background = 'style="background-position: right top;background-repeat: no-repeat; background-image: linear-gradient(
+                   to bottom,
+                    rgba(0, 0, 0, 0.8) 0%,
+                    transparent 20%,
+                    transparent 95%,
+                    rgba(0, 0, 0, 0.8) 100%
+                ),url(' . $background_image['url'] . ')"';
+
         }
 
         if ($background_class) {

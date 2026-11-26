@@ -16,15 +16,15 @@ Template Post Type: post
                 <section class="hero-section">
                     <div class="container">
                         <div class="row align-items-center g-5">
-                            <div class="col-lg-8">
+                            <div class="col-lg-7">
 
                                 <div class="hero-desc">
 
                                     <?php the_content(); ?>
                                 </div>
                                 <div class="hero-actions">
-                                    <a href="#" class="btn btn-primary-custom">Contact us</a>
-                                    <a href="#" class="btn btn-outline-light-custom">
+                                    <a href="/contact-sales/" class="btn btn-primary-custom">Contact us</a>
+                                    <a href="/products/" class="btn btn-outline-light-custom">
                                         Explore products <i class="bi bi-arrow-up-right"></i>
                                     </a>
                                 </div>
@@ -116,10 +116,10 @@ Template Post Type: post
                                 <?php if ($key != array_key_last($compute_makes_it_work_items)) { ?>
                                 <div class="process-arrow d-none d-md-block">
                                     <svg class="arrow-icon" width="30" height="15" viewBox="0 0 30 24" fill="none">
-                                        <rect x="0" y="11" width="10" height="3" rx="1" fill="#5b8cff"></rect>
-                                        <path d="M8 4l9 8-9 8" stroke="#5b8cff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
-                                        <path d="M18 4l9 8-9 8" stroke="#5b8cff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
-                                        <rect x="29" y="11" width="10" height="3" rx="1" fill="#5b8cff"></rect>
+                                        <rect x="0" y="11" width="10" height="3" rx="1" fill="#2C64AD"></rect>
+                                        <path d="M8 4l9 8-9 8" stroke="#2C64AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+                                        <path d="M18 4l9 8-9 8" stroke="#2C64AD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+                                        <rect x="29" y="11" width="10" height="3" rx="1" fill="#2C64AD"></rect>
                                     </svg>
                                 </div>
                                 <?php } ?>

@@ -56,6 +56,7 @@ class Products_Extra_Options
         );
 
 
+        $data_sheet = get_post_meta(get_the_ID(), 'data_sheet', true);
         $popup_arrow_link = get_post_meta(get_the_ID(), 'popup_arrow_link', true);
         $popup_silicon_highway_link = get_post_meta(get_the_ID(), 'popup_silicon_highway_link', true);
         $description = get_post_meta(get_the_ID(), 'description', true);
@@ -69,6 +70,12 @@ class Products_Extra_Options
             <table>
                 <tr>
                     <td>
+                        <input
+                            id="data_sheet"
+                            name="data_sheet"
+                            class="large-text"
+                            placeholder="<?php esc_attr_e('Data Sheet Link', 'tauro'); ?>" value="<?= $data_sheet; ?>">
+                    </td><td>
                         <input
                             id="popup_arrow_link"
                             name="popup_arrow_link"
@@ -537,6 +544,19 @@ class Products_Extra_Options
             delete_post_meta(
                 $post_id,
                 'popup_arrow_link'
+            );
+        }
+        // Save request
+        if (isset($_POST['data_sheet'])) {
+            update_post_meta(
+                $post_id,
+                'data_sheet',
+                $_POST['data_sheet']
+            );
+        } else {
+            delete_post_meta(
+                $post_id,
+                'data_sheet'
             );
         }
         // Save request

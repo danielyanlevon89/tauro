@@ -16,22 +16,22 @@ Template Post Type: post
                 <section class="hero-section">
                     <div class="container">
                         <div class="row align-items-center g-5">
-                            <div class="col-lg-6">
+                            <div class="col-lg-6  order-2 order-lg-1">
                                 <h1 class="hero-title"><?php the_title(); ?></h1>
                                 <div class="hero-desc">
                                     <?php the_content(); ?>
                                 </div>
                                 <div class="hero-actions">
-                                    <a href="#" class="btn-hero-outline">
+                                    <a href="<?php echo esc_attr(get_post_meta($post->ID, 'data_sheet', '#')); ?>" target="_blank" class="btn-hero-outline">
                                         Data sheet <i class="bi bi-arrow-up-right"></i>
                                     </a>
-                                    <a href="#" class="btn btn-primary-custom">
+                                    <a href="/contact-sales/?subject=<?php the_title(); ?>" class="btn btn-primary-custom">
                                         User manual <i class="bi bi-arrow-up-right"></i>
                                     </a>
                                 </div>
                             </div>
 
-                            <div class="col-lg-6 text-center">
+                            <div class="col-lg-6 text-center  order-1 order-lg-2">
 
                                 <?php
                                 $custom_gallery = get_post_meta($post->ID, 'custom_gallery', true);

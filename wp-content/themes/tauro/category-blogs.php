@@ -1,16 +1,139 @@
 <?php get_header(); ?>
 
-    <main class="site-main">
+    <main class="site-main blogs-category">
         <?php get_template_part('breadcrumbs'); ?>
 
-        <section class="page-blog py-5">
+
+        <section class="page-blog">
+
+            <?php
+            $current_category = get_queried_object();
+            $post_id = 0;
+            $latest_post_query = new WP_Query([
+                    'post_type'           => 'post',
+                    'posts_per_page'      => 1,
+                    'cat'                 => $current_category->term_id,
+                    'post_status'         => 'publish',
+                    'ignore_sticky_posts' => true,
+            ]);
+
+            if ($latest_post_query->have_posts()) :
+                while ($latest_post_query->have_posts()) :
+                    $latest_post_query->the_post();
+
+                    $post_id = get_the_ID();
+
+                    $author_id = (int) get_post_field('post_author', $post_id);
+                    $author_bio = get_the_author_meta('description', $author_id);
+                    $author_name = get_the_author_meta('display_name', $author_id);
+                    $tags = get_the_tags($post_id);
+
+
+                    $background_image = get_post_meta($post->ID, 'custom_background', true);
+                    $show_background = get_post_meta($post->ID, 'show_background', true);
+
+                    $image_url = '';
+
+                    if (
+                            !empty($show_background) &&
+                            !empty($background_image['url'])
+                    ) {
+                        $image_url = $background_image['url'];
+                    } else {
+                        $post_thumbnail_id = get_post_thumbnail_id($post_id);
+
+                        if ($post_thumbnail_id) {
+                            $image_url = wp_get_attachment_url($post_thumbnail_id);
+                        }
+                    }
+
+                    ?>
+
+                    <div class="container pb-5">
+                        <div class="row">
+                            <p>Our Blog</p>
+
+                            <div class="blog_latest_item">
+                                <h2 class="section-title">Engineering the edge</h2>
+                            </div>
+                            <div class="article-content mb-3">
+                                The latest embedded system design, firmware, and IoT breakthroughs.
+                            </div>
+                        </div>
+                        <div class="row">
+                            <?php if (!empty($image_url)): ?>
+                                <img
+                                        class="blog-main-image"
+                                        title="<?php echo esc_attr(get_the_title()); ?>"
+                                        alt="<?php echo esc_attr(get_the_title()); ?>"
+                                        src="<?php echo esc_url($image_url); ?>"
+                                >
+                            <?php endif; ?>
+
+                            <article class="article-meta">
+
+                                <div class="blog_latest_item">
+                                    <a href="<?php echo esc_url(get_permalink()); ?>">
+                                        <?php the_title(); ?>
+                                    </a>
+                                    <i class="bi bi-arrow-up-right  float-end"></i>
+                                </div>
+                                <div class="article-content mb-3">
+                                    <?php
+                                    $content = wp_strip_all_tags(strip_shortcodes(get_the_content()));
+                                    $words = preg_split('/\s+/', trim($content), -1, PREG_SPLIT_NO_EMPTY);
+
+                                    echo esc_html(implode(' ', array_slice($words, 0, 15))) . '...';
+                                    ?>
+                                </div>
+                                <div class="row">
+                                    <div class="d-flex flex-column align-items-start gap-2 col-6 col-lg-2 ">
+
+                                            <p>Published on</p>
+                                            <p class="meta-badge">
+                                                <?php echo esc_html(get_the_date('F j, Y')); ?>
+                                            </p>
+
+
+                                    </div>
+                                    <div class="d-flex flex-column align-items-start gap-2 col-6 col-lg-10">
+                                        <p>File under</p>
+                                        <div>
+                                        <?php
+                                        if ($tags) :
+                                            foreach (array_slice($tags, 0, 3) as $tag) :
+                                                ?>
+                                                <a
+                                                        href="<?php echo esc_url(get_tag_link($tag->term_id)); ?>"
+                                                        class="tag tag-white"
+                                                >
+                                                    <?php echo esc_html($tag->name); ?>
+                                                </a>
+                                            <?php
+                                            endforeach;
+                                        endif;
+                                        ?>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </article>
+                        </div>
+                    </div>
+
+                <?php
+                endwhile;
+                wp_reset_postdata();
+            endif;
+            ?>
+
             <div class="container">
                 <div class="row g-4">
 
                     <?php
                     $paged = max(1, get_query_var('paged'), get_query_var('page'));
 
-                    $all_blogs = new WP_Query([
+                    $args = [
                             'post_type'           => 'post',
                             'post_status'         => 'publish',
                             'posts_per_page'      => 9,
@@ -19,7 +142,9 @@
                             'order'               => 'DESC',
                             'ignore_sticky_posts' => true,
                             'paged'               => $paged,
-                    ]);
+                    ];
+
+                    $all_blogs = new WP_Query($args);
                     ?>
 
                     <?php if ($all_blogs->have_posts()) : ?>
@@ -28,14 +153,21 @@
 
                             <div class="col-md-6 col-lg-4">
                                 <article class="blog-card">
-                                <?php if (has_post_thumbnail()) : ?>
+                                    <?php
+                                    $post = get_post();
+                                    if (has_post_thumbnail($post)) {
+                                        $post_thumbnail_id  = get_post_thumbnail_id( $post );
+                                        $post_thumbnail_url = wp_get_attachment_url( $post_thumbnail_id );
+                                    }else{
+                                        $post_thumbnail_url = get_template_directory_uri() . '/images/no-image.png';
+                                    }
+                                    ?>
 
                                     <div class="blog-card-image">
-                                        <?php the_post_thumbnail('full', [
-                                                'class' => 'product-img',
-                                                'alt'   => get_the_title(),
-                                                'title' => get_the_title(),
-                                        ]); ?>
+                                        <a href="<?php the_permalink(); ?>"><img class="product-img"
+                                             title="<?php echo apply_filters('the_title', $post->post_title, $post->ID); ?>"
+                                             alt="<?php echo apply_filters('the_title', $post->post_title, $post->ID); ?>"
+                                             src="<?php echo $post_thumbnail_url; ?>"></a>
                                     </div>
                                     <p class="blog-card-date"><?= get_the_date('j M Y'); ?></p>
                                     <h3 class="blog-card-title">
@@ -55,7 +187,7 @@
                                         ?>
                                     </div>
 
-                                <?php endif; ?>
+
 
                                 </article>
                             </div>

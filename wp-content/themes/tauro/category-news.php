@@ -165,14 +165,22 @@
 
                             <div class="col-md-6 col-lg-4">
                                 <div  class="grid-card">
-                                <?php if (has_post_thumbnail()) : ?>
+                                    <?php
+                                    $post = get_post();
+                                    if (has_post_thumbnail($post)) {
+                                        $post_thumbnail_id  = get_post_thumbnail_id( $post );
+                                        $post_thumbnail_url = wp_get_attachment_url( $post_thumbnail_id );
+                                    }else{
+                                        $post_thumbnail_url = get_template_directory_uri() . '/images/no-image.png';
+                                    }
+                                    ?>
 
                                     <div class="news-img-wrapper">
-                                        <?php the_post_thumbnail('full', [
-                                                'class' => 'grid-img',
-                                                'alt'   => get_the_title(),
-                                                'title' => get_the_title(),
-                                        ]); ?>
+
+                                        <img class="grid-img"
+                                             title="<?php echo apply_filters('the_title', $post->post_title, $post->ID); ?>"
+                                             alt="<?php echo apply_filters('the_title', $post->post_title, $post->ID); ?>"
+                                             src="<?php echo $post_thumbnail_url; ?>">
                                     </div>
 
                                     <div class="grid-body">
@@ -181,10 +189,15 @@
                                             <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
                                             <i class="bi bi-arrow-up-right"></i>
                                         </div>
-                                        <p class="grid-desc"> <?= wp_strip_all_tags(get_the_excerpt($post)); ?></p>
+
+                                        <p class="grid-desc"> <?php echo esc_html(
+                                                    wp_trim_words(
+                                                            get_the_excerpt($post)
+                                                    )
+                                            ); ?></p>
                                     </div>
 
-                                <?php endif; ?>
+
 
                                 </div>
                             </div>

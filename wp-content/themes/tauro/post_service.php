@@ -16,13 +16,13 @@ Template Post Type: post
                 <section class="hero-section">
                     <div class="container">
                         <div class="row align-items-center g-5">
-                            <div class="col-lg-8">
+                            <div class="col-lg-7">
 
                                 <div class="hero-desc">
 
                                     <?php the_content(); ?>
                                 </div>
-                                <a href="#" class="btn btn-primary-custom">Start project</a>
+                                <a href="/contact-sales/?subject_service=<?php the_title(); ?>" class="btn btn-primary-custom">Start project</a>
                             </div>
                         </div>
                     </div>

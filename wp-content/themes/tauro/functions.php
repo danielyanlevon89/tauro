@@ -9,32 +9,33 @@ require get_template_directory() . '/inc/products_extra_options.php';
 require get_template_directory() . '/inc/services_extra_options.php';
 require get_template_directory() . '/inc/markets_extra_options.php';
 
+
 function tauro_scripts()
 {
-    wp_enqueue_style('bootstrap', get_template_directory_uri() . '/css/bootstrap.css');
+	$theme_dir = get_template_directory();
+	$theme_uri = get_template_directory_uri();
 
-    wp_register_style('Font_Awesome', 'https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css');
-    wp_enqueue_style('Font_Awesome');
-    wp_enqueue_style('components', get_template_directory_uri() . '/css/components.css');
-    wp_enqueue_style('font-roboto', 'https://fonts.googleapis.com/css?family=Roboto+Slab:400,300,700');
-    wp_enqueue_style('font-open-sans', 'https://fonts.googleapis.com/css?family=Open+Sans:400,600,700');
-    wp_enqueue_style('font-pt-sans', 'https://fonts.googleapis.com/css?family=PT+Sans:400,600,700');
-    wp_enqueue_style('poppins-font','https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
-    wp_enqueue_style('bootstrap-icons','https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
-    wp_enqueue_style('Montserrat', 'https://fonts.googleapis.com/css?family=Montserrat:400,600,700');
-    wp_enqueue_style('style-css', get_stylesheet_uri());
+	// CSS
+	wp_enqueue_style('bootstrap', $theme_uri . '/css/bootstrap.css', [], filemtime($theme_dir . '/css/bootstrap.css'));
+	wp_enqueue_style('Font_Awesome', 'https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css');
+	wp_enqueue_style('components', $theme_uri . '/css/components.css', [], filemtime($theme_dir . '/css/components.css'));
+	wp_enqueue_style('font-roboto', 'https://fonts.googleapis.com/css?family=Roboto+Slab:400,300,700');
+	wp_enqueue_style('font-open-sans', 'https://fonts.googleapis.com/css?family=Open+Sans:400,600,700');
+	wp_enqueue_style('font-pt-sans', 'https://fonts.googleapis.com/css?family=PT+Sans:400,600,700');
+	wp_enqueue_style('poppins-font', 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+	wp_enqueue_style('bootstrap-icons', 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
+	wp_enqueue_style('Montserrat', 'https://fonts.googleapis.com/css?family=Montserrat:400,600,700');
+	wp_enqueue_style('style-css', get_stylesheet_uri(), [], filemtime(get_stylesheet_directory() . '/style.css'));
 
-
-
-    wp_enqueue_script('jquery-min', get_template_directory_uri() . '/js/jquery.min.js');
-    wp_enqueue_script('bootstrap', get_template_directory_uri() . '/js/bootstrap.min.js');
-    wp_enqueue_script('doubletaptogo', get_template_directory_uri() . '/js/doubletaptogo.js');
-    wp_enqueue_script('functions', get_template_directory_uri() . '/js/functions.js');
-    wp_enqueue_script('isotope', get_template_directory_uri() . '/js/isotope.min.js');
-    wp_enqueue_script('waypoints', get_template_directory_uri() . '/js/jquery.waypoints.min.js');
-    wp_enqueue_script('html5shiv', 'https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js');
-    wp_enqueue_script('respond', 'https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js');
-
+	// JS
+	wp_enqueue_script('jquery-min', $theme_uri . '/js/jquery.min.js', [], filemtime($theme_dir . '/js/jquery.min.js'), true);
+	wp_enqueue_script('bootstrap', $theme_uri . '/js/bootstrap.min.js', ['jquery-min'], filemtime($theme_dir . '/js/bootstrap.min.js'), true);
+	wp_enqueue_script('doubletaptogo', $theme_uri . '/js/doubletaptogo.js', ['jquery-min'], filemtime($theme_dir . '/js/doubletaptogo.js'), true);
+	wp_enqueue_script('functions', $theme_uri . '/js/functions.js', ['jquery-min'], filemtime($theme_dir . '/js/functions.js'), true);
+	wp_enqueue_script('isotope', $theme_uri . '/js/isotope.min.js', ['jquery-min'], filemtime($theme_dir . '/js/isotope.min.js'), true);
+	wp_enqueue_script('waypoints', $theme_uri . '/js/jquery.waypoints.min.js', ['jquery-min'], filemtime($theme_dir . '/js/jquery.waypoints.min.js'), true);
+	wp_enqueue_script('html5shiv', 'https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js');
+	wp_enqueue_script('respond', 'https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js');
 }
 
 add_action('wp_enqueue_scripts', 'tauro_scripts');

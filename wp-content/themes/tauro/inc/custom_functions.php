@@ -92,7 +92,7 @@ function tauro_the_breadcrumb(){
         }
         elseif (is_tag()) { // tags
 	        echo '<li class="breadcrumb-item">Tag - ' . single_tag_title('', false).'</li>';
-            echo single_tag_title('', false);
+
         }
         elseif (is_day()) { // archive (days)
             echo '<li class="breadcrumb-item"><a href="' . get_year_link(get_the_time('Y')) . '">' . get_the_time('Y') . '</a></li> <li>  </li> ';
@@ -359,6 +359,24 @@ add_action( 'pre_get_posts', function( $q ) {
 });
 
 
+
+
+add_filter('upload_mimes', function ($mimes) {
+    $mimes['svg'] = 'image/svg+xml';
+    return $mimes;
+});
+
+// Fix SVG MIME type detection
+add_filter('wp_check_filetype_and_ext', function ($data, $file, $filename, $mimes) {
+
+    if (strtolower(pathinfo($filename, PATHINFO_EXTENSION)) === 'svg') {
+        $data['ext']  = 'svg';
+        $data['type'] = 'image/svg+xml';
+    }
+
+    return $data;
+
+}, 10, 4);
 
 
 

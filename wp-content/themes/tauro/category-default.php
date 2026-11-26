@@ -15,10 +15,12 @@
                                 <?php
                                 $post = get_post();
                                 if (has_post_thumbnail($post)) {
-                                    $post_thumbnail_id = get_post_thumbnail_id($post);
-                                    $post_thumbnail_url = wp_get_attachment_url($post_thumbnail_id);
-
-                                    ?>
+                                    $post_thumbnail_id  = get_post_thumbnail_id( $post );
+                                    $post_thumbnail_url = wp_get_attachment_url( $post_thumbnail_id );
+                                }else{
+                                    $post_thumbnail_url = get_template_directory_uri() . '/images/no-image.png';
+                                }
+                                ?>
 
                                     <a href="<?php the_permalink(); ?>" class="product-card">
                                         <div class="product-title"><?= apply_filters('the_title', $post->post_title, $post->ID); ?></div>
@@ -32,7 +34,7 @@
                                             View details <i class="bi bi-arrow-up-right"></i>
                                         </span>
                                     </a>
-                                <?php } ?>
+
                             </div>
 
                         <?php endwhile; ?>

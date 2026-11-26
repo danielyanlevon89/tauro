@@ -1,6 +1,6 @@
 <?php get_header(); ?>
 
-    <main class="site-main page-products-item">
+    <main class="site-main page-archive">
         <?php get_template_part('breadcrumbs'); ?>
 
         <section class="products-section py-5">

@@ -1,12 +1,12 @@
 <?php get_header();
 ?>
-    <main class="site-main py-5">
+    <main class="site-main page-services-main">
         <section class="hero-section u-mt-header-offset">
             <div class="container">
                 <h1 class="hero-title"><?php single_cat_title(); ?></h1>
-                <p class="hero-subtitle">
+                <div class="hero-subtitle">
                     <?= category_description(); ?>
-                </p>
+                </div>
             </div>
         </section>
         <section class="page-services py-5">
@@ -45,10 +45,12 @@
                                 <?php
                                 $post = get_post();
                                 if (has_post_thumbnail($post)) {
-                                    $post_thumbnail_id = get_post_thumbnail_id($post);
-                                    $post_thumbnail_url = wp_get_attachment_url($post_thumbnail_id);
-
-                                    ?>
+                                    $post_thumbnail_id  = get_post_thumbnail_id( $post );
+                                    $post_thumbnail_url = wp_get_attachment_url( $post_thumbnail_id );
+                                }else{
+                                    $post_thumbnail_url = get_template_directory_uri() . '/images/no-image.png';
+                                }
+                                ?>
                                     <a href="<?php the_permalink(); ?>" class="service-card">
                                         <div class="service-img-wrapper">
                                             <img class="service-img"
@@ -71,7 +73,7 @@
                                         </div>
                                     </a>
 
-                                <?php } ?>
+
                             </div>
                         <?php
                         endwhile; ?>
