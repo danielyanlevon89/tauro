@@ -24,11 +24,27 @@ class AyudaWP_Block_Editor {
 	 * @return void
 	 */
 	public static function init() {
-		add_action( 'enqueue_block_editor_assets', array( __CLASS__, 'enqueue_editor_assets' ) );
-		
+		// What is already stored keeps deciding what renders, whoever owns the
+		// editing interface. Registered first and on its own, like the front-end
+		// filtering of classic widgets: nothing below may switch it off.
 		// Use pre_render_block to completely skip rendering hidden blocks.
 		// This prevents the empty wrapper issue.
 		add_filter( 'pre_render_block', array( __CLASS__, 'pre_render_block' ), 10, 2 );
+
+		// And for the devices a block is hidden on, its classes. A block widget
+		// also gets them on its wrapper (AyudaWP_Widget_Conditions::add_device_classes()):
+		// this covers a block with conditions rendered anywhere else.
+		add_filter( 'render_block', array( __CLASS__, 'render_block' ), 10, 2 );
+
+		// The editing interface is all of this plugin's or none of it. Up to
+		// 1.5.0 the classic panel stood aside for Jetpack and this half did not,
+		// so a site with Jetpack's module active had controls on blocks and none
+		// on legacy widgets.
+		if ( AyudaWP_Widget_Conditions::jetpack_widget_visibility_active() ) {
+			return;
+		}
+
+		add_action( 'enqueue_block_editor_assets', array( __CLASS__, 'enqueue_editor_assets' ) );
 
 		// Register block attributes early.
 		self::maybe_add_block_attributes();
@@ -95,6 +111,19 @@ class AyudaWP_Block_Editor {
 			'from'                => __( 'From:', 'widget-visibility-control' ),
 			'to'                  => __( 'To:', 'widget-visibility-control' ),
 			'no_end_date'         => __( 'No end date', 'widget-visibility-control' ),
+			'hide_on_devices'     => __( 'Hide on devices', 'widget-visibility-control' ),
+			'legacy_widget_help'  => __( 'The visibility rules of this widget are in the widget itself: click the Visibility button at the end of its settings, in the block.', 'widget-visibility-control' ),
+		);
+
+		// Device names and the help text: the same strings as the classic panel.
+		$labels      = array_merge( $labels, AyudaWP_Widget_Conditions::device_labels() );
+		$breakpoints = AyudaWP_Widget_Conditions::device_breakpoints();
+
+		$labels['devices_help'] = sprintf(
+			/* translators: 1: last screen width counted as mobile, such as 480px; 2: last screen width counted as tablet, such as 782px. */
+			__( 'By screen width, the same as WordPress: mobile up to %1$s, tablet up to %2$s. The widget is still in the page and only hidden from view, so do not use this for anything private.', 'widget-visibility-control' ),
+			$breakpoints['mobile'],
+			$breakpoints['tablet']
 		);
 
 		// Month names from WordPress locale.
@@ -195,12 +224,10 @@ class AyudaWP_Block_Editor {
 			return $pre_render;
 		}
 
-		$conditions   = $parsed_block['attrs']['conditions'];
-		$has_rules    = ! empty( $conditions['rules'] );
-		$has_schedule = ! empty( $conditions['schedule']['action'] );
+		$conditions = $parsed_block['attrs']['conditions'];
 
 		// No conditions to evaluate.
-		if ( ! $has_rules && ! $has_schedule ) {
+		if ( ! AyudaWP_Widget_Conditions::has_conditions( $conditions ) ) {
 			return $pre_render;
 		}
 
@@ -215,7 +242,37 @@ class AyudaWP_Block_Editor {
 		// Return null to continue normal rendering.
 		return $pre_render;
 	}
+
+	/**
+	 * Put the device classes on a block that is hidden on some devices.
+	 *
+	 * @since 1.6.0
+	 * @param string $block_content The block's HTML.
+	 * @param array  $parsed_block  The block being rendered.
+	 * @return string
+	 */
+	public static function render_block( $block_content, $parsed_block ) {
+		if ( is_admin() || ! is_array( $parsed_block ) || empty( $parsed_block['attrs']['conditions'] ) ) {
+			return $block_content;
+		}
+
+		$classes = AyudaWP_Widget_Conditions::device_classes( AyudaWP_Widget_Conditions::hidden_devices( $parsed_block['attrs']['conditions'] ) );
+		if ( empty( $classes ) ) {
+			return $block_content;
+		}
+
+		$updated = AyudaWP_Widget_Conditions::add_classes_to_first_tag( $block_content, $classes );
+		if ( null === $updated ) {
+			return $block_content;
+		}
+
+		AyudaWP_Widget_Conditions::enqueue_device_css();
+
+		return $updated;
+	}
 }
 
-// Initialize block editor support.
-AyudaWP_Block_Editor::init();
+// No self-initialization here on purpose. Both halves of the interface decide
+// on `plugins_loaded`, from ayudawp_wvc_init(), so that they read the same
+// answer about Jetpack: at file load time another plugin's classes may not be
+// declared yet.

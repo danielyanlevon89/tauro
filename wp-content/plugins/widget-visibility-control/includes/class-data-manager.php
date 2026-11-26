@@ -70,10 +70,8 @@ class AyudaWP_WVC_Data_Manager {
 	public static function save_conditions( $widget_id, $conditions ) {
 		$all_conditions = self::get_all_conditions();
 
-		$has_rules    = ! empty( $conditions['rules'] );
-		$has_schedule = ! empty( $conditions['schedule']['action'] );
-
-		if ( ! empty( $conditions ) && ( $has_rules || $has_schedule ) ) {
+		// Rules, a schedule or devices to hide on: anything else is nothing.
+		if ( AyudaWP_Widget_Conditions::has_conditions( $conditions ) ) {
 			// Preserve _source from a prior save if the caller didn't set one,
 			// so editing an imported widget from the UI keeps its origin.
 			if (
@@ -143,6 +141,122 @@ class AyudaWP_WVC_Data_Manager {
 	}
 
 	/**
+	 * Rules saved for widgets that do not exist (1.6.0).
+	 *
+	 * They come from two places: a widget deleted after it got rules (the
+	 * plugin never cleaned those up), and the legacy widget block up to 1.5.1,
+	 * which saved under a number that was a position on the page and not the
+	 * widget's (see AyudaWP_Widget_Conditions::$widget_id_untrusted). When that
+	 * number belonged to another widget, its rules were overwritten, and that
+	 * cannot be told apart from rules someone set on purpose: only the ones
+	 * with no widget behind them can be found.
+	 *
+	 * An entry is listed only when its widget type is known and the instance
+	 * with that number is not there. A type nobody registers and with no
+	 * option is left alone, because deactivating a plugin takes its widget
+	 * types away and they come back when it is activated again.
+	 *
+	 * The instances are read from the option the registered widget uses,
+	 * which a widget may set to something other than `widget_<id_base>`
+	 * after its constructor (wp-includes/class-wp-widget.php:172 in 7.1.4),
+	 * as absorb_pending_conditions() does. Reading the default one would list
+	 * a widget that exists, ticked for deletion.
+	 *
+	 * @since 1.6.0
+	 * @return array Widget ID => conditions, for the entries with no widget.
+	 */
+	public static function find_orphan_conditions() {
+		global $wp_widget_factory;
+
+		$all_conditions = self::get_all_conditions();
+		if ( ! is_array( $all_conditions ) ) {
+			return array();
+		}
+
+		// id_base => the option its instances live in, for the registered types.
+		$known_bases = array();
+		if ( isset( $wp_widget_factory ) && is_array( $wp_widget_factory->widgets ) ) {
+			foreach ( $wp_widget_factory->widgets as $widget ) {
+				if ( isset( $widget->id_base ) && ! isset( $known_bases[ $widget->id_base ] ) ) {
+					$known_bases[ $widget->id_base ] = ( isset( $widget->option_name ) && is_string( $widget->option_name ) && '' !== $widget->option_name )
+						? $widget->option_name
+						: 'widget_' . $widget->id_base;
+				}
+			}
+		}
+
+		$orphans  = array();
+		$settings = array();
+		foreach ( $all_conditions as $widget_id => $conditions ) {
+			$parsed = wp_parse_widget_id( (string) $widget_id );
+			if ( ! isset( $parsed['number'] ) ) {
+				// No number, so not a multi-widget: nothing to compare with.
+				continue;
+			}
+
+			$id_base = $parsed['id_base'];
+			if ( ! array_key_exists( $id_base, $settings ) ) {
+				$option_name          = isset( $known_bases[ $id_base ] ) ? $known_bases[ $id_base ] : 'widget_' . $id_base;
+				$settings[ $id_base ] = get_option( $option_name, null );
+			}
+
+			$instances = $settings[ $id_base ];
+			if ( null === $instances || false === $instances ) {
+				if ( empty( $known_bases[ $id_base ] ) ) {
+					continue;
+				}
+				$instances = array();
+			}
+
+			if ( ! is_array( $instances ) || isset( $instances[ $parsed['number'] ] ) ) {
+				continue;
+			}
+
+			$orphans[ $widget_id ] = $conditions;
+		}
+
+		return $orphans;
+	}
+
+	/**
+	 * Delete the rules of widgets that do not exist (1.6.0).
+	 *
+	 * Takes the IDs the person chose and deletes only those that are still
+	 * orphans now, looked up again, so a widget created between the list and
+	 * the click keeps its rules.
+	 *
+	 * @since 1.6.0
+	 * @param array $widget_ids Widget IDs to delete.
+	 * @return int How many entries were deleted.
+	 */
+	public static function delete_orphan_conditions( $widget_ids ) {
+		if ( ! is_array( $widget_ids ) ) {
+			return 0;
+		}
+
+		$orphans = self::find_orphan_conditions();
+		if ( empty( $orphans ) ) {
+			return 0;
+		}
+
+		$all_conditions = self::get_all_conditions();
+		$deleted        = 0;
+		foreach ( $widget_ids as $widget_id ) {
+			if ( is_string( $widget_id ) && array_key_exists( $widget_id, $orphans ) && isset( $all_conditions[ $widget_id ] ) ) {
+				unset( $all_conditions[ $widget_id ] );
+				++$deleted;
+			}
+		}
+
+		if ( $deleted > 0 ) {
+			self::$conditions_cache = $all_conditions;
+			update_option( AYUDAWP_WVC_CONDITIONS_OPTION, $all_conditions );
+		}
+
+		return $deleted;
+	}
+
+	/**
 	 * Migrate conditions from legacy (Jetpack) format.
 	 *
 	 * Reads existing widget options and extracts any 'conditions' data,
@@ -201,6 +315,7 @@ class AyudaWP_WVC_Data_Manager {
 					if ( is_array( $entry ) && ! isset( $entry['_source'] ) ) {
 						$entry['_source'] = 'jetpack';
 					}
+					$entry                      = self::clean_legacy_url_patterns( $entry );
 					$conditions[ $wvc_full_id ] = $entry;
 					$migrated++;
 				}
@@ -216,6 +331,42 @@ class AyudaWP_WVC_Data_Manager {
 			'migrated' => $migrated,
 			'total'    => count( $conditions ),
 		);
+	}
+
+	/**
+	 * Clean the URL patterns of a conditions entry read from legacy data.
+	 *
+	 * Jetpack Widget Visibility never had a URL rule, so in practice this only
+	 * reaches data written by hand or by an older copy of this plugin. Nothing
+	 * cleaned those patterns on the way in, and the evaluator normalizes a
+	 * pattern but does not strip markup from it.
+	 *
+	 * @since 1.5.1
+	 * @param array $entry Conditions entry, in the stored shape.
+	 * @return array The same entry with its URL patterns cleaned.
+	 */
+	private static function clean_legacy_url_patterns( $entry ) {
+		if ( ! is_array( $entry ) || empty( $entry['rules'] ) || ! is_array( $entry['rules'] ) ) {
+			return $entry;
+		}
+
+		if ( ! method_exists( 'AyudaWP_Widget_Conditions', 'sanitize_url_pattern' ) ) {
+			return $entry;
+		}
+
+		foreach ( $entry['rules'] as $wvc_index => $wvc_rule ) {
+			if ( ! is_array( $wvc_rule ) || ! isset( $wvc_rule['major'] ) || 'url' !== $wvc_rule['major'] ) {
+				continue;
+			}
+
+			if ( ! isset( $wvc_rule['minor'] ) || ! is_string( $wvc_rule['minor'] ) ) {
+				continue;
+			}
+
+			$entry['rules'][ $wvc_index ]['minor'] = AyudaWP_Widget_Conditions::sanitize_url_pattern( $wvc_rule['minor'] );
+		}
+
+		return $entry;
 	}
 
 	/**
@@ -360,10 +511,8 @@ class AyudaWP_WVC_Data_Manager {
 			return false;
 		}
 
-		$has_rules    = ! empty( $conditions['rules'] );
-		$has_schedule = ! empty( $conditions['schedule']['action'] );
-
-		if ( ! empty( $conditions ) && ( $has_rules || $has_schedule ) ) {
+		// Rules, a schedule or devices to hide on: anything else is nothing.
+		if ( AyudaWP_Widget_Conditions::has_conditions( $conditions ) ) {
 			$wvc_instances[ $instance_id ]['conditions'] = $conditions;
 		} else {
 			unset( $wvc_instances[ $instance_id ]['conditions'] );
