@@ -17,9 +17,12 @@
                         </svg>
                         <form role="search" class="search-form" method="get" action="<?= esc_url(home_url('/')); ?>">
                             <input
-                                    type="search"
+                                    type="text"
                                     class="search-input"
                                     name="s"
+                                    autocomplete="off"
+                                    autocorrect="off"
+                                    spellcheck="false"
                                     value="<?= esc_attr(get_search_query()); ?>"
                                     placeholder="Search"
                             >

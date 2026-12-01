@@ -174,7 +174,7 @@ class Features_Widget extends WP_Widget
             }
 
 
-            if ($show_title) {
+            if ($show_title && count($pages) > 0 ) {
 
                 $description = $post->post_content ?? '';
                 $title = (isset($instance['title'])) ? $instance['title'] : $post->post_title;
@@ -273,7 +273,8 @@ class Features_Widget extends WP_Widget
 
                     <?php endforeach;
                      echo '</div>';
-                }elseif ($features_type == 'news') {
+                }
+                elseif ($features_type == 'news') {
 
                     echo '<div class="row g-4">';
                     foreach ($pages as $page) : ?>
@@ -363,7 +364,8 @@ class Features_Widget extends WP_Widget
                                 <button class="btn btn-outline-light-custom rounded-circle d-flex align-items-center justify-content-center slider-prev" style="width:40px; height:40px; padding:0;"><i class="bi bi-chevron-left"></i></button>
                                 <button class="btn btn-outline-light-custom rounded-circle d-flex align-items-center justify-content-center slider-next" style="width:40px; height:40px; padding:0;"><i class="bi bi-chevron-right"></i></button>
                             </div>';
-                }elseif ($features_type == 'related_products') {
+                }
+                elseif ($features_type == 'related_products') {
                     echo '<div class="row g-4 flex-nowrap overflow-auto pb-2">';
                     foreach ($pages as $page) : ?>
                         <?php
