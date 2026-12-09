@@ -3,7 +3,7 @@
  * Plugin Name: Remove Category URL
  * Plugin URI: https://wordpress.org/plugins/remove-category-url/
  * Description: This plugin removes '/category' from your category URLs. (e.g. `/category/my-category/` to `/my-category/`)
- * Version: 1.2.6
+ * Version: 1.2.7
  * Author: Themeisle
  * Author URI: https://themeisle.com
  * Text Domain: remove-category-url
@@ -130,6 +130,23 @@ add_filter( 'themeisle_sdk_products', function ( $products ) {
 
 	return $products;
 } );
+
+// No screen of its own, so no Help button: support is offered from the deactivation feedback.
+add_filter(
+	str_replace( '-', '_', strtolower( basename( dirname( __FILE__ ) ) ) ) . '_support_hub_metadata',
+	function () {
+		return array(
+			'is_pro' => false,
+			'links'  => array(
+				array(
+					'icon' => 'groups',
+					'text' => __( 'Community Forum', 'remove-category-url' ),
+					'url'  => 'https://wordpress.org/support/plugin/remove-category-url/',
+				),
+			),
+		);
+	}
+);
 
 /**
  * Filters Themeisle SDK Black Friday / promotional notice data for this product.

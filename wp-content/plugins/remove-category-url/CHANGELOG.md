@@ -1,3 +1,7 @@
+#####   Version 1.2.7 (2026-12-02)
+
+- Updated dependencies
+
 #####   Version 1.2.6 (2026-11-18)
 
 - Updated dependencies
