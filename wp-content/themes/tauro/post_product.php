@@ -23,7 +23,7 @@ Template Post Type: post
                                 </div>
                                 <div class="hero-actions">
                                     <a href="<?php echo esc_attr(get_post_meta($post->ID, 'data_sheet', '#')); ?>" target="_blank" class="btn-hero-outline">
-                                        Data sheet <i class="bi bi-arrow-up-right"></i>
+                                        Datasheet <i class="bi bi-arrow-up-right"></i>
                                     </a>
                                     <a href="/contact-sales/?subject=<?php the_title(); ?>" class="btn btn-primary-custom">
                                         User manual <i class="bi bi-arrow-up-right"></i>
@@ -85,18 +85,22 @@ Template Post Type: post
                             </div>
 
                             <script>
+
                                 document.addEventListener('DOMContentLoaded', function () {
 
                                     const mainImage = document.getElementById('product-main-image');
                                     const dots = document.querySelectorAll('.img-dot');
 
-                                    if (!mainImage || !dots.length) {
+                                    if (!mainImage || dots.length < 2) {
                                         return;
                                     }
 
                                     let currentIndex = 0;
-                                    let sliderInterval;
+                                    let sliderInterval = null;
                                     let isAnimating = false;
+
+                                    const SLIDE_INTERVAL = 3000;
+                                    const FADE_DURATION = 500;
 
                                     function showSlide(index) {
 
@@ -104,70 +108,83 @@ Template Post Type: post
                                             return;
                                         }
 
-                                        if (index >= dots.length) {
-                                            index = 0;
+                                        index = (index + dots.length) % dots.length;
+
+                                        if (index === currentIndex) {
+                                            return;
                                         }
 
-                                        if (index < 0) {
-                                            index = dots.length - 1;
-                                        }
+                                        const image = dots[index].dataset.image;
 
-                                        const dot = dots[index];
-                                        const image = dot.dataset.image;
-
-                                        if (!image || image === mainImage.src) {
-                                            currentIndex = index;
+                                        if (!image) {
                                             return;
                                         }
 
                                         isAnimating = true;
 
-                                        // Fade out
-                                        mainImage.classList.add('fade-out');
+                                        // Preload the next image before changing the main image.
+                                        const preloadImage = new Image();
 
-                                        setTimeout(function () {
+                                        preloadImage.onload = function () {
 
-                                            // Change image
-                                            mainImage.src = image;
-
-                                            // Update active dot
-                                            dots.forEach(function (item) {
-                                                item.classList.remove('active');
-                                            });
-
-                                            dot.classList.add('active');
-
-                                            currentIndex = index;
-
-                                            // Fade in
-                                            mainImage.classList.remove('fade-out');
+                                            mainImage.classList.add('fade-out');
 
                                             setTimeout(function () {
-                                                isAnimating = false;
-                                            }, 500);
 
-                                        }, 500);
+                                                mainImage.src = image;
+
+                                                dots.forEach(function (dot) {
+                                                    dot.classList.remove('active');
+                                                });
+
+                                                dots[index].classList.add('active');
+
+                                                currentIndex = index;
+
+                                                mainImage.classList.remove('fade-out');
+
+                                                setTimeout(function () {
+                                                    isAnimating = false;
+                                                }, FADE_DURATION);
+
+                                            }, FADE_DURATION);
+
+                                        };
+
+                                        preloadImage.onerror = function () {
+                                            isAnimating = false;
+                                            console.error('Unable to load slider image:', image);
+                                        };
+
+                                        preloadImage.src = image;
                                     }
 
                                     function startSlider() {
 
-                                        sliderInterval = setInterval(function () {
-                                            showSlide(currentIndex + 1);
-                                        }, 3000);
+                                        clearInterval(sliderInterval);
 
+                                        sliderInterval = setInterval(function () {
+
+                                            if (!isAnimating) {
+                                                showSlide(currentIndex + 1);
+                                            }
+
+                                        }, SLIDE_INTERVAL);
                                     }
 
                                     function resetSlider() {
-
                                         clearInterval(sliderInterval);
                                         startSlider();
-
                                     }
 
                                     // Dot click
                                     dots.forEach(function (dot, index) {
 
                                         dot.addEventListener('click', function () {
+
+                                            if (isAnimating || index === currentIndex) {
+                                                return;
+                                            }
 
                                             showSlide(index);
                                             resetSlider();
@@ -176,10 +193,10 @@ Template Post Type: post
 
                                     });
 
-                                    // Start automatic slider
                                     startSlider();
 
                                 });
+
                             </script>
 
 
