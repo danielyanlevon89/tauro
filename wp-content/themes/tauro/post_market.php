@@ -23,7 +23,7 @@ Template Post Type: post
                                     <?php the_content(); ?>
                                 </div>
                                 <div class="hero-actions">
-                                    <a href="/contact-sales/" class="btn btn-primary-custom">Contact us</a>
+                                    <a href="/contact-sales/?subject_service=<?php the_title(); ?>" class="btn btn-primary-custom">Contact us</a>
                                     <a href="/products/" class="btn btn-outline-light-custom">
                                         Explore products <i class="bi bi-arrow-up-right"></i>
                                     </a>
