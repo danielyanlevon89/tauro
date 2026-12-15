@@ -639,6 +639,13 @@ section {
     font-weight: 700;
     color: var(--text-primary);
 }
+.page-services .service-title{
+    font-size: 0.9rem;
+}
+.site-logo{
+    width: 199px;
+    height: auto;
+}
 .page-services .service-img-wrapper,
 .page-markets .market-img-wrapper
 {

@@ -89,7 +89,7 @@
                                 <div class="row">
                                     <div class="d-flex flex-column align-items-start gap-2 col-6 col-lg-2 ">
 
-                                            <p>Published on</p>
+                                            <p class="mb-0">Published on</p>
                                             <p class="meta-badge">
                                                 <?php echo esc_html(get_the_date('F j, Y')); ?>
                                             </p>
@@ -97,7 +97,7 @@
 
                                     </div>
                                     <div class="d-flex flex-column align-items-start gap-2 col-6 col-lg-10">
-                                        <p>File under</p>
+
                                         <div>
                                         <?php
                                         if ($tags) :

@@ -214,17 +214,16 @@ Template Post Type: post
                                     <?php
                                         $description = get_post_meta($post->ID, 'description', true);
                                         if ($description) {
-                                            $description = wp_strip_all_tags($description);
                                             $words = preg_split('/\s+/', trim($description));
                                             $visible_words = array_slice($words, 0, 80);
                                             $hidden_words = array_slice($words, 80);
                                             echo '<div class="product-description desc-text">';
                                             echo '<span class="description-visible">';
-                                            echo esc_html(implode(' ', $visible_words));
+                                            echo implode(' ', $visible_words);
                                             echo '</span>';
                                             if (!empty($hidden_words)) {
                                                 echo '<span class="description-hidden">';
-                                                echo ' ' . esc_html(implode(' ', $hidden_words));
+                                                echo ' ' . implode(' ', $hidden_words);
                                                 echo '</span>';
                                                 echo ' <span class="description-toggle view-more">View more</span>';
                                             }

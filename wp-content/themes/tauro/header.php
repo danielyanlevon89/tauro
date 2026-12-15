@@ -7,6 +7,7 @@
                       width=device-width, initial-scale=1.0,
                       minimum-scale=1.0, maximum-scale=1.0,
                       user-scalable=no, target-densitydpi=device-dpi">
+    <meta name="business-profile-verification" content="dPp_FxkC5uvBgPTXD1LeqfJVD7DlYsLN9eN4GdXAWz8">
     <?php wp_head(); ?>
     <?php
     $meta_key=get_theme_mod('default_meta_key');
@@ -35,7 +36,10 @@
 <nav class="navbar navbar-expand-lg">
     <div class="container">
         <div class="logo-section header-logo">
-            <?= the_custom_logo(); ?>
+            <img class="site-logo"
+                 title="logo"
+                 alt="logo"
+                 src="<?php echo get_template_directory_uri() . '/images/tauro-logo.svg'; ?>">
         </div>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
