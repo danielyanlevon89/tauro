@@ -36,10 +36,12 @@
 <nav class="navbar navbar-expand-lg">
     <div class="container">
         <div class="logo-section header-logo">
+            <a href="<?php echo esc_url(home_url('/')); ?>" title="Logo">
             <img class="site-logo"
                  title="logo"
                  alt="logo"
                  src="<?php echo get_template_directory_uri() . '/images/tauro-logo.svg'; ?>">
+            </a>
         </div>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -60,7 +62,7 @@
             </ul>
 
             <div class="d-flex gap-2">
-<!--                <a href="/customer-portal/" class="btn btn-outline-light-custom">--><?php //= __('Customer portal', 'tauro');?><!--</a>-->
+                <a href="https://portal.taurotech.com/" target="_blank" class="btn btn-outline-light-custom"><?= __('Customer portal', 'tauro');?></a>
                 <a href="/contact-us/" class="btn btn-primary-custom"><?= __('Contact us', 'tauro');?></a>
             </div>
         </div>

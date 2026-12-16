@@ -18,11 +18,12 @@
         <div class="row g-4">
             <div class="col-lg-4">
                 <div class="logo-section footer-logo">
-
+                    <a href="<?php echo esc_url(home_url('/')); ?>" title="Logo">
                     <img class="site-logo"
                          title="logo"
                          alt="logo"
                          src="<?php echo get_template_directory_uri() . '/images/tauro-logo.svg'; ?>">
+                    </a>
                 </div>
                 <div class="footer-contact">
                     <a href="tel:<?= get_theme_mod('phone_number'); ?>"> <?= get_theme_mod('phone_number'); ?> </a> &nbsp;|&nbsp;  <a href="mailto:<?= get_theme_mod('email_address'); ?>"> <?= get_theme_mod('email_address'); ?></a>
