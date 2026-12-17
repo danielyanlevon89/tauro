@@ -186,7 +186,7 @@ class Features_Widget extends WP_Widget
                 </div>';
                 if($view_all_button && $checkfield_category){
                     $category_url = get_category_link($checkfield_category[0]);
-                    echo $args['before_title'] . '  <a href="'.esc_url($category_url).'" class="btn btn-outline-light-custom d-none d-md-inline-flex align-items-center gap-2 view_all">
+                    echo $args['before_title'] . '  <a href="'.esc_url($category_url).'" class="hero-cta btn btn-outline-light-custom d-none d-md-inline-flex align-items-center gap-2 view_all">
                         '.$view_all_button.' <i class="bi bi-arrow-up-right"></i>
                     </a>';
                 }

@@ -1,7 +1,7 @@
 
     <main class="site-main page-products-item">
         <?php get_template_part('breadcrumbs'); ?>
-        <section class="hero-section u-mt-header-offset">
+        <section class="hero-section u-mt-header-offset pt70 pb64">
             <div class="container">
                 <div class="row align-items-center g-5">
                     <div class="col-lg-6  order-2 order-lg-1">
@@ -40,7 +40,7 @@
                 </div>
             </div>
         </section>
-        <section class="products-section py-5">
+        <section class="products-section py-5 pt48 pb48">
             <div class="container">
                 <div class="row g-5">
                     <?php

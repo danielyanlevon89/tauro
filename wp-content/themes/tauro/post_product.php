@@ -25,7 +25,7 @@ Template Post Type: post
                                     <a href="<?php echo esc_attr(get_post_meta($post->ID, 'data_sheet', '#')); ?>" target="_blank" class="btn-hero-outline">
                                         Datasheet <i class="bi bi-arrow-up-right"></i>
                                     </a>
-                                    <a href="/contact-sales/?subject=<?php the_title(); ?>" class="btn btn-primary-custom">
+                                    <a href="/contact-sales/?subject=<?php the_title(); ?>" class="hero-cta btn btn-primary-custom">
                                         User manual <i class="bi bi-arrow-up-right"></i>
                                     </a>
                                 </div>
@@ -205,7 +205,7 @@ Template Post Type: post
                 </section>
 
                 <!-- Description & Key Features -->
-                <section class="pb-5">
+                <section class="pt70 pb24">
                     <div class="container">
                         <div class="row g-5">
                             <div class="col-lg-6">
@@ -274,7 +274,7 @@ Template Post Type: post
                 </section>
 
                 <!-- Key Specifications -->
-                <section class="pb-5">
+                <section class="pt24 pb64">
                     <div class="container">
                         <h2 class="section-title">Key Specifications</h2>
                         <div class="table-responsive">

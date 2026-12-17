@@ -22,7 +22,7 @@ Template Post Type: post
 
                                     <?php the_content(); ?>
                                 </div>
-                                <a href="/contact-sales/?subject_service=<?php the_title(); ?>" class="btn btn-primary-custom">Start project</a>
+                                <a href="/contact-sales/?subject_service=<?php the_title(); ?>" class="hero-cta btn btn-primary-custom">Start project</a>
                             </div>
                         </div>
                     </div>
