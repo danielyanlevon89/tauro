@@ -396,6 +396,60 @@ section {
     padding: 70px 0;
 }
 
+.pt24 {
+    padding-top: 24px;
+}
+.pb24 {
+    padding-bottom: 24px;
+}
+.pt48 {
+    padding-top: 48px;
+}
+.pb48 {
+    padding-bottom: 48px;
+}
+.pt64 {
+    padding-top: 64px;
+}
+.pb64 {
+    padding-bottom: 64px;
+}
+.pt50 {
+    padding-top: 50px;
+}
+.pb50 {
+    padding-bottom: 50px;
+}
+.pt60 {
+    padding-top: 60px;
+}
+.pb60 {
+    padding-bottom: 60px;
+}
+.pt70 {
+    padding-top: 70px;
+}
+.pb70 {
+    padding-bottom: 70px;
+}
+.pt80 {
+    padding-top: 80px;
+}
+.pb80 {
+    padding-bottom: 80px;
+}
+.pt90 {
+    padding-top: 90px;
+}
+.pb90 {
+    padding-bottom: 90px;
+}
+.pt100 {
+    padding-top: 100px;
+}
+.pb100 {
+    padding-bottom: 100px;
+}
 .partners-section .title {
     text-align: center;
     font-weight: bold;
