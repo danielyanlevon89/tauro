@@ -63,7 +63,7 @@
 
             <div class="d-flex gap-2">
                 <a href="https://portal.taurotech.com/" target="_blank" class="btn btn-outline-light-custom"><?= __('Customer portal', 'tauro');?></a>
-                <a href="/contact-us/" class="btn btn-primary-custom"><?= __('Contact us', 'tauro');?></a>
+                <a href="/contact-us/" class="btn btn-primary-custom hero-cta"><?= __('Contact us', 'tauro');?></a>
             </div>
         </div>
     </div>

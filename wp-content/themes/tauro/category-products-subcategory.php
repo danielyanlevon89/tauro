@@ -96,7 +96,7 @@
 
                             <span class="btn-view">
                 View Products
-                <i class="bi bi-arrow-up-right"></i>
+                <i class="bi bi-arrow-right"></i>
             </span>
 
                         </a>

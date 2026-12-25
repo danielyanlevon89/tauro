@@ -23,10 +23,10 @@ Template Post Type: post
                                 </div>
                                 <div class="hero-actions">
                                     <a href="<?php echo esc_attr(get_post_meta($post->ID, 'data_sheet', '#')); ?>" target="_blank" class="btn-hero-outline">
-                                        Datasheet <i class="bi bi-arrow-up-right"></i>
+                                        Datasheet <i class="bi bi-arrow-right"></i>
                                     </a>
                                     <a href="/contact-sales/?subject=<?php the_title(); ?>" class="hero-cta btn btn-primary-custom">
-                                        User manual <i class="bi bi-arrow-up-right"></i>
+                                        User manual <i class="bi bi-arrow-right"></i>
                                     </a>
                                 </div>
                             </div>

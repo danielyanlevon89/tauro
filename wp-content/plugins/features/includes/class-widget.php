@@ -385,7 +385,7 @@ class Features_Widget extends WP_Widget
                                     </div>
                                     <?php
                                     if ($show_feature_read_more) {
-                                        $more = sprintf(' <span class="btn-details">%1$s <i class="bi bi-arrow-up-right"></i></span>',
+                                        $more = sprintf(' <span class="btn-details">%1$s <i class="bi bi-arrow-right"></i></span>',
                                                 __('Details', 'tauro')
                                         );
                                         echo $more;

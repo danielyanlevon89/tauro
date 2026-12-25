@@ -93,7 +93,7 @@
                                         </div>
                                         <div class="card-specs slider-excerpt"><?=  wp_kses_post($feature_description); ?></div>
                                         <span class="btn-view">
-                                            View Product <i class="bi bi-arrow-up-right"></i>
+                                            View Product <i class="bi bi-arrow-right"></i>
                                         </span>
                                     </a>
 

@@ -193,7 +193,7 @@ img { max-width: 100%; display: block; }
     gap: 0.4rem;
 }
 
-.btn-primary-custom:hover { background-color: var(--accent-blue); color: white; }
+.btn-primary-custom:hover { background-color: var(--accent-blue-dark); color: white; }
 
 /* ===== HERO ===== */
 .hero-section {
@@ -1213,7 +1213,7 @@ section {
     transition: all 0.2s;
 }
 .page-products-item .btn-primary-custom:hover {
-    background-color: var(--accent-blue); color: white;
+    background-color: var(--accent-blue-dark); color: white;
 }
 .page-products-item .navbar-toggler {
     border-color: var(--border-color);
@@ -1617,7 +1617,7 @@ section {
     transition: all 0.2s;
 }
 .page-services-item .btn-primary-custom:hover {
-    background-color: var(--accent-blue); color: white;
+    background-color: var(--accent-blue-dark); color: white;
 }
 .page-services-item .navbar-toggler {
     border-color: var(--border-color);
@@ -1965,9 +1965,10 @@ section {
     font-weight: 500;
     font-size: 0.875rem;
     transition: all 0.2s;
+    gap:0.5rem;
+    display: inline-flex;
 }
 .page-markets-item .btn-outline-light-custom:hover {
-    border-color: var(--text-primary);
     color: var(--text-primary);
 }
 .page-markets-item .btn-primary-custom {
@@ -1981,7 +1982,7 @@ section {
     transition: all 0.2s;
 }
 .page-markets-item .btn-primary-custom:hover {
-    background-color: var(--accent-blue); color: white;
+    background-color: var(--accent-blue-dark); color: white;
 }
 .page-markets-item .navbar-toggler {
     border-color: var(--border-color);
@@ -2386,7 +2387,7 @@ section {
 }
 .btn-tt-blue { background: var(--accent-blue-dark); color: #fff; }
 .btn-tt-outline { background: transparent; color: var(--tt-text); border-color: #e6e6e8; }
-.btn-tt-outline:hover { background: #e6e6e8; color: #0a0a0c; }
+
 .btn-tt-lg { padding: 14px 28px; font-size: 15px; }
 .btn-tt .bi-arrow-up-right { font-size: 13px; }
 
@@ -2405,7 +2406,7 @@ section {
     padding: 13px 16px;
     font-size: 15px;
 }
-.tt-form .form-control::placeholder { color: #6e6e76; }
+.tt-form .form-control::placeholder { color: #6e6e76; !important;}
 .tt-form .form-control:focus {
     background: #101013;
     color: var(--tt-text);
@@ -2543,7 +2544,7 @@ section {
     transition: all 0.2s;
 }
 .page-about .btn-primary-custom:hover {
-    background-color: var(--accent-blue);
+    background-color: var(--accent-blue-dark);
     color: white;
 }
 .page-about .navbar-toggler {
@@ -2553,7 +2554,9 @@ section {
     filter: invert(1);
 }
 
-
+a:hover i.bi.bi-arrow-right{
+    transform: translateX(3px);
+}
 
 .page-about .info-card {
     padding: 3.5rem 3rem;
@@ -3446,7 +3449,7 @@ section {
     transition: all 0.2s;
 }
 .page-blog-item .btn-primary-custom:hover {
-    background-color: var(--accent-blue); color: white;
+    background-color: var(--accent-blue-dark); color: white;
 }
 .page-blog-item .navbar-toggler {
     border-color: var(--border-color);
@@ -3941,7 +3944,7 @@ section {
     transition: all 0.2s;
 }
 .page-news .btn-primary-custom:hover {
-    background-color: var(--accent-blue); color: white;
+    background-color: var(--accent-blue-dark); color: white;
 }
 .page-news .navbar-toggler {
     border-color: var(--border-color);
@@ -4333,7 +4336,7 @@ section {
     transition: all 0.2s;
 }
 .page-news-item .btn-primary-custom:hover {
-    background-color: var(--accent-blue); color: white;
+    background-color: var(--accent-blue-dark); color: white;
 }
 .page-news-item .navbar-toggler {
     border-color: var(--border-color);

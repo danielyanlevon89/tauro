@@ -5,7 +5,7 @@
                 <p class="text-muted mb-0">From architecture to deployment, we deliver mission-critical platforms</p>
             </div>
             <a href="/contact-sales/" class="btn-cta">
-                Get in touch <i class="bi bi-arrow-up-right"></i>
+                Get in touch <i class="bi bi-arrow-right"></i>
             </a>
         </div>
     </div>
