@@ -4,7 +4,7 @@
         <?php get_template_part('breadcrumbs'); ?>
 
 
-        <section class="page-blog pt60 pb60">
+        <section class="page-blog pt48 pb60">
 
             <?php
             $current_category = get_queried_object();

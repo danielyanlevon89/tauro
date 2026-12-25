@@ -22,7 +22,7 @@
             $featured_post = $news_posts[0];
             ?>
 
-            <section class="page-news pb-5">
+            <section class="page-news pb-5 pt48">
                 <div class="container">
                     <h2 class="section-title">Recent News</h2>
 
