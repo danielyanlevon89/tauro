@@ -402,6 +402,12 @@ section {
 .pb24 {
     padding-bottom: 24px;
 }
+.pt32 {
+    padding-top: 32px;
+}
+.pb32 {
+    padding-bottom: 32px;
+}
 .pt48 {
     padding-top: 48px;
 }

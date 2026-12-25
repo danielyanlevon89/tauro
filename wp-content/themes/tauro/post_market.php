@@ -13,7 +13,7 @@ Template Post Type: post
                 <?php $id = get_the_ID();?>
 
                 <!-- Hero -->
-                <section class="hero-section">
+                <section class="hero-section pt64 pb48">
                     <div class="container">
                         <div class="row align-items-center g-5">
                             <div class="col-lg-7">
@@ -35,14 +35,14 @@ Template Post Type: post
                 </section>
 
                 <!-- Quote -->
-                <div class="container">
+                <div class="container pt32 pb32">
                     <div class="quote-block">
                         <?= get_post_meta($post->ID, 'quote_description', true); ?>
                     </div>
                 </div>
 
                 <!-- The production shift -->
-                <section class="pb-5">
+                <section class="pb-5 pt32 pb32">
                     <div class="container">
                         <h2 class="section-title"><?= get_post_meta($post->ID, 'production_shift_title', true); ?></h2>
                         <p class="section-subtitle"><?= get_post_meta($post->ID, 'production_shift_description', true); ?></p>
@@ -68,7 +68,7 @@ Template Post Type: post
                 </section>
 
                 <!-- What we build -->
-                <section class="pb-5">
+                <section class="pb-5 pt32 pb32">
                     <div class="container">
                         <h2 class="section-title"><?= get_post_meta($post->ID, 'what_we_build_title', true); ?></h2>
                         <p class="section-subtitle"><?= get_post_meta($post->ID, 'what_we_build_description', true); ?></p>
@@ -95,7 +95,7 @@ Template Post Type: post
 
 
                 <!-- How compute makes it work -->
-                <section class="process-section">
+                <section class="process-section pt32 pb32">
                     <div class="container">
                         <h2 class="section-title"><?= get_post_meta($post->ID, 'compute_makes_it_work_title', true); ?></h2>
                         <p class="section-subtitle"><?= get_post_meta($post->ID, 'compute_makes_it_work_description', true); ?></p>
@@ -139,7 +139,7 @@ Template Post Type: post
                 ?>
 
                 <!-- FAQ -->
-                <section class="faq-section">
+                <section class="faq-section pt80 pb80">
                     <div class="container">
                         <h2 class="section-title">Frequently asked questions</h2>
                         <p class="section-subtitle"><?= get_post_meta($post->ID, 'frequently_asked_questions_description', true); ?></p>

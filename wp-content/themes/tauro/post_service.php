@@ -13,7 +13,7 @@ Template Post Type: post
 
 
                 <!-- Hero -->
-                <section class="hero-section">
+                <section class="hero-section pt64 pb48">
                     <div class="container">
                         <div class="row align-items-center g-5">
                             <div class="col-lg-7">
@@ -29,7 +29,7 @@ Template Post Type: post
                 </section>
 
                 <!-- Key engineering capabilities -->
-                <section class="py-5">
+                <section class="py-5 pt48 pb64">
                     <div class="container">
                                 <h2 class="section-title">Key engineering capabilities</h2>
                                 <p class="section-subtitle"><?= get_post_meta($post->ID, 'key_engineering_capabilities_description', true); ?></p>
@@ -126,7 +126,7 @@ Template Post Type: post
                 ?>
 
                 <!-- FAQ -->
-                <section class="faq-section">
+                <section class="faq-section pt80 pb70">
                     <div class="container">
                         <h2 class="section-title">Frequently asked questions</h2>
                         <p class="section-subtitle"><?= get_post_meta($post->ID, 'frequently_asked_questions_description', true); ?></p>
