@@ -13,7 +13,7 @@ Template Post Type: post
                 <?php $id = get_the_ID();?>
 
                 <!-- Hero -->
-                <section class="hero-section pt64 pb48">
+                <section class="hero-section pt-0 pb48">
                     <div class="container">
                         <div class="row align-items-center g-5">
                             <div class="col-lg-7">

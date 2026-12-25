@@ -168,13 +168,22 @@ img { max-width: 100%; display: block; }
 }
 .btn-outline-light-custom {
     color: var(--text-primary);
-    border: 1px solid var(--border-light);
+    border: 1px solid var(--text-primary);
     background: transparent;
     padding: 0.5rem 1.25rem;
     border-radius: 2rem;
     font-weight: 500;
     font-size: 0.875rem;
     transition: all 0.2s;
+}
+.btn-outline-light-custom:hover {
+    border: 1.5px solid var(--text-primary);
+}
+.btn-outline-light-custom:hover i.bi-chevron-right{
+    transform: translateX(3px);
+}
+.btn-outline-light-custom:hover i.bi-chevron-left{
+    transform: translateX(-3px);
 }
 
 
@@ -284,6 +293,7 @@ img { max-width: 100%; display: block; }
     font-family: 'Poppins', serif;
 }
 
+.page-common-content .hero-title,
 .page-products-subcategory .hero-title,
 .page-markets-main .hero-title,
 .page-services-main .hero-title {
@@ -2525,20 +2535,7 @@ section {
     background-color: var(--bg-card-hover);
     color: var(--text-primary);
 }
-.page-about .btn-outline-light-custom {
-    color: var(--text-primary);
-    border: 1px solid var(--border-color);
-    background: transparent;
-    padding: 0.5rem 1.25rem;
-    border-radius: 2rem;
-    font-weight: 500;
-    font-size: 0.875rem;
-    transition: all 0.2s;
-}
-.page-about .btn-outline-light-custom:hover {
-    border-color: var(--text-primary);
-    color: var(--text-primary);
-}
+
 .page-about .btn-primary-custom {
     background-color: var(--accent-blue-dark);
     border: none;
@@ -2591,7 +2588,6 @@ a:hover i.bi.bi-arrow-right{
 }
 .page-about .info-card h3 {
     font-size: 1.75rem;
-    font-weight: bold;
     margin-bottom: 1.25rem;
     position: relative;
     z-index: 2;

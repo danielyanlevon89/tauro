@@ -1,7 +1,7 @@
 <?php get_header();
 ?>
     <main class="site-main page-markets-main">
-        <section class="hero-section u-mt-header-offset">
+        <section class="hero-section u-mt-header-offset pb-0 pt48">
             <div class="container">
                 <h1 class="hero-title"><?php single_cat_title(); ?></h1>
                 <div class="hero-subtitle">

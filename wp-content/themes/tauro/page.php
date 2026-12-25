@@ -5,13 +5,13 @@
                 if (!function_exists('dynamic_sidebar') || !dynamic_sidebar('page-sidebar')) : endif;
                 ?>
 
-        <section class="hero-section">
+
             <div class="container">
                 <?php
                 the_content();
                 ?>
             </div>
-        </section>
+
 
     </main>
 

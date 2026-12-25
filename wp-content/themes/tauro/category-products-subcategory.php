@@ -1,5 +1,5 @@
 <main class="site-main page-products-subcategory">
-    <section class="hero-section u-mt-header-offset">
+    <section class="hero-section u-mt-header-offset pb-0 pt48">
         <div class="container">
             <div class="row g-4">
                 <div class="col-lg-8 order-2 order-lg-1">
