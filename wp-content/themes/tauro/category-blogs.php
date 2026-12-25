@@ -137,7 +137,7 @@
                             'post_type'           => 'post',
                             'post_status'         => 'publish',
                             'posts_per_page'      => 9,
-                            'category_name'       => 'blogs',
+                            'category_name'       => 'blog',
                             'orderby'             => 'date',
                             'order'               => 'DESC',
                             'ignore_sticky_posts' => true,
